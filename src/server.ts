@@ -2,7 +2,7 @@ import express, { Request, Response } from "express";
 import morgan from "morgan";
 import cors from "cors";
 import config from "./config.ts";
-import { v1 } from "./routes/v1/index.ts";
+import v1 from "./routes/v1/index.ts";
 export const createServer = () => {
   const app = express();
   app
