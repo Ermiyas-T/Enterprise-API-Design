@@ -1,0 +1,22 @@
+GET http://localhost:3000/health 
+Content-Type:application/json
+
+
+## GET tasks
+
+GET http://localhost:3000/v1/tasks HTTP/1.1
+
+### GET tasks by ID 
+
+http://localhost:3000/v1/tasks/1
+
+### GET projects
+
+http://localhost:3000/v1/projects
+
+###GET  project by ID 
+
+http://localhost:3000/v1/projects/1
+
+### GET project's tasks
+http://localhost:3000/projects/1/task
