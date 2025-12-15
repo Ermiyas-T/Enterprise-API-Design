@@ -1,16 +1,49 @@
+import { prisma } from "../../../../src/prisma.ts";
 import type { Request, Response } from "express";
 import EntityNotFoundError from "../../../errors/EntityNotFoundError.ts";
-export function getTasks(req: Request, res: Response) {
-  return res.status(200).json([]);
+
+export async function getTask(req: Request, res: Response) {
+  const { id } = req.params;
+  const task = await prisma.task.findUnique({
+    where: {
+      id,
+    },
+  });
+  if (!task) {
+    throw new EntityNotFoundError({
+      message: "Task not found",
+      statusCode: 404,
+      code: "ERR_NF",
+    });
+  }
+  return res.status(200).json(task);
 }
-export function getTask(req: Request, res: Response) {
-  throw new EntityNotFoundError({
-    message: "Entity not found",
-    statusCode: 404,
-    code: "ERR_NF",
+export async function getTasks(req: Request, res: Response) {
+  const { id } = req.params;
+  const tasks = await prisma.task.findMany({
+    where: {
+      user_id: id,
+    },
   });
-  return res.status(200).json({
-    id: 1,
-    name: "Task 1",
+  if (!tasks) {
+    throw new EntityNotFoundError({
+      message: "Tasks are not found",
+      statusCode: 404,
+      code: "ERR_NF",
+    });
+  }
+  return res.status(200).json(tasks);
+}
+export async function createTask(req: Request, res: Response) {
+  await prisma.task.create({
+    data: {
+      name: req.body.name,
+      description: req.body.description,
+      due_date: req.body.due_date,
+      completed_on: req.body.completed_on,
+      user_id: req.body.user_id,
+      project_id: req.body.project_id,
+    },
   });
+  return res.status(201).json({ message: "Task created successfully" });
 }
