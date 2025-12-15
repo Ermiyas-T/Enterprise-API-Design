@@ -1,7 +1,8 @@
+import config from "./config.ts";
 import express, { Request, Response } from "express";
+import errorHandler from "./middleware/error-handler.ts";
 import morgan from "morgan";
 import cors from "cors";
-import config from "./config.ts";
 import v1 from "./routes/v1/index.ts";
 export const createServer = () => {
   const app = express();
@@ -11,9 +12,11 @@ export const createServer = () => {
     .use(express.urlencoded({ extended: true }))
     .use(express.json())
     .use(cors());
+
   app.get("/health", (req: Request, res: Response) => {
     res.json({ ok: true, environment: config.env });
   });
   app.use("/v1", v1);
+  app.use(errorHandler);
   return app;
 };

@@ -1,7 +1,12 @@
 {
     "watch": [
-        "src"
+        "src",
+        ".env"
     ],
-    "ext": "ts",
-    "exec": "node --loader ts-node/esm src/index.ts"
+    "ext": "ts,json,env",
+    "ignore": [
+        "dist",
+        "node_modules"
+    ],
+    "exec": "dotenv -e .env -- tsx src/index.ts"
 }

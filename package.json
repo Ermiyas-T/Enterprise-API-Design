@@ -10,7 +10,7 @@
     "test:watch": "jest --watch",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "dev": "dotenv -- nodemon"
+    "dev": "nodemon"
   },
   "keywords": [],
   "author": "",
@@ -34,8 +34,10 @@
     "globals": "^16.5.0",
     "jest": "^30.2.0",
     "prettier": "^3.7.4",
+    "prisma": "6.16.1",
     "ts-jest": "^29.4.6",
     "ts-node": "^10.9.2",
+    "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.48.1"
   },
@@ -43,6 +45,8 @@
     "eslint": "^9.39.1"
   },
   "dependencies": {
+    "@prisma/adapter-mariadb": "^7.1.0",
+    "@prisma/client": "6.16.1",
     "cors": "^2.8.5",
     "express": "^5.2.1",
     "morgan": "^1.10.1",

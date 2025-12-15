@@ -4,5 +4,5 @@ const projects: Router = express.Router();
 
 projects.get("/", listProjects);
 projects.get("/:id", getProject);
-projects.get(":id/tasks", listProjectTasks);
+projects.get("/:id/tasks", listProjectTasks);
 export default projects;
