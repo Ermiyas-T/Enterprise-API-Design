@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { prisma } from "../../../prisma.ts";
+import { prisma } from "../../../prisma-client.ts";
 import EntityNotFoundError from "../../../errors/EntityNotFoundError.ts";
 export async function listProjects(req: Request, res: Response) {
   const projects = await prisma.project.findMany({

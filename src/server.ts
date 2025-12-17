@@ -18,5 +18,9 @@ export const createServer = () => {
   });
   app.use("/v1", v1);
   app.use(errorHandler);
+  //not found handler
+  app.use((req: Request, res: Response) => {
+    res.status(404).json({ message: "Not found" });
+  });
   return app;
 };

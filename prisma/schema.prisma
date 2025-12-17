@@ -5,7 +5,8 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client-js"
+  provider   = "prisma-client-js"
+  engineType = "library"
 }
 
 datasource db {
@@ -31,10 +32,9 @@ model Task {
 }
 
 model Project {
-  // id should be cuid
-  id          String   @id @unique @default(cuid()) @db.VarChar(255)
+  id          String   @id @unique @default(cuid())
   user_id     String   @db.VarChar(36) // uuid field
-  title       String   @unique @db.VarChar(100)
+  name        String   @unique @db.VarChar(100)
   description String   @db.VarChar(255)
   createdAt   DateTime @default(now()) @db.Timestamp(3)
   updatedAt   DateTime @default(now()) @db.Timestamp(3)

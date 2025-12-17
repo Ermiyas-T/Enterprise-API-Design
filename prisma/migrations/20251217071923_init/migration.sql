@@ -16,15 +16,15 @@ CREATE TABLE `tasks` (
 
 -- CreateTable
 CREATE TABLE `projects` (
-    `id` VARCHAR(255) NOT NULL,
+    `id` VARCHAR(191) NOT NULL,
     `user_id` VARCHAR(36) NOT NULL,
-    `title` VARCHAR(100) NOT NULL,
+    `name` VARCHAR(100) NOT NULL,
     `description` VARCHAR(255) NOT NULL,
     `createdAt` TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
     `updatedAt` TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     UNIQUE INDEX `projects_id_key`(`id`),
-    UNIQUE INDEX `projects_title_key`(`title`),
+    UNIQUE INDEX `projects_name_key`(`name`),
     INDEX `projects_user_id_idx`(`user_id`),
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

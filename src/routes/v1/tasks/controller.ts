@@ -1,4 +1,4 @@
-import { prisma } from "../../../../src/prisma.ts";
+import { prisma } from "../../../prisma-client.ts";
 import type { Request, Response } from "express";
 import EntityNotFoundError from "../../../errors/EntityNotFoundError.ts";
 
