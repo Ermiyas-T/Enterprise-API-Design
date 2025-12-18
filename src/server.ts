@@ -1,14 +1,14 @@
 import config from "./config.ts";
 import express, { Request, Response } from "express";
 import errorHandler from "./middleware/error-handler.ts";
-import morgan from "morgan";
+import morganMiddleware from "./middleware/morgan-middleware.ts";
 import cors from "cors";
 import v1 from "./routes/v1/index.ts";
 export const createServer = () => {
   const app = express();
   app
     .disable("x-powered-by")
-    .use(morgan("dev"))
+    .use(morganMiddleware)
     .use(express.urlencoded({ extended: true }))
     .use(express.json())
     .use(cors());
