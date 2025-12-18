@@ -2,6 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import config from "../config.ts";
 import { getErrorMessage } from "../utils.ts";
 import CustomError from "../errors/CustomError.ts";
+import { UnauthorizedError } from "express-oauth2-jwt-bearer";
 
 export default function errorHandler(
   error: unknown,
@@ -22,6 +23,14 @@ export default function errorHandler(
       },
     });
     return;
+  }
+  if (error instanceof UnauthorizedError) {
+    res.status(error.statusCode).json({
+      error: {
+        message: error.message,
+        code: "code" in error ? error.code : "Err_Auth",
+      },
+    });
   }
 
   res.status(500).json({
