@@ -37,12 +37,8 @@ export async function getTasks(req: Request, res: Response) {
 export async function createTask(req: Request, res: Response) {
   await prisma.task.create({
     data: {
-      name: req.body.name,
-      description: req.body.description,
-      due_date: req.body.due_date,
-      completed_on: req.body.completed_on,
-      user_id: req.body.user_id,
-      project_id: req.body.project_id,
+      id: req.auth?.payload.sub as string,
+      ...req.body,
     },
   });
   return res.status(201).json({ message: "Task created successfully" });
