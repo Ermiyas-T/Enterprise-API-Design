@@ -3,7 +3,7 @@ import config from "../config.ts";
 import { getErrorMessage } from "../utils.ts";
 import CustomError from "../errors/CustomError.ts";
 import { UnauthorizedError } from "express-oauth2-jwt-bearer";
-
+import { ZodError } from "zod";
 export default function errorHandler(
   error: unknown,
   req: Request,
@@ -23,6 +23,17 @@ export default function errorHandler(
       },
     });
     return;
+  }
+  // Handle Zod validation errors
+  if (error instanceof ZodError) {
+    const validationError: ValidationError = {
+      error: {
+        message: error.name,
+        code: "ERR_VALID",
+        errors: error.issues.map((issue) => ({ message: issue.message })),
+      },
+    };
+    return res.status(422).json(validationError);
   }
   if (error instanceof UnauthorizedError) {
     res.status(error.statusCode).json({

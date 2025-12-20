@@ -15,13 +15,7 @@ export const validateSchema = (schema: ZodType<unknown>): RequestHandler => {
     const validationResult = schema.safeParse(req.body);
 
     if (!validationResult.success) {
-      return res.status(400).json({
-        message: "Validation failed",
-        errors: validationResult.error.issues.map((issue) => ({
-          path: issue.path.join("."),
-          message: issue.message,
-        })),
-      });
+      return next(validationResult.error);
     }
 
     // Overwrite req.body with the validated and typed data

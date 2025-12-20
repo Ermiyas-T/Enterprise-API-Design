@@ -37,7 +37,7 @@ export async function getTasks(req: Request, res: Response) {
 export async function createTask(req: Request, res: Response) {
   await prisma.task.create({
     data: {
-      id: req.auth?.payload.sub as string,
+      user_id: req.auth?.payload.sub as string,
       ...req.body,
     },
   });
