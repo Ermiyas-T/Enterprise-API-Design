@@ -34,15 +34,15 @@ export interface ITaskRepository {
   createTask(payload: Partial<ITask>, userId?: string): Promise<ITask>;
   updateTask(
     id: string,
-    payload: Partial<ITask>,
-    userId?: string,
+    payload: Pick<ITask, "name">,
+    userId?: string
   ): Promise<ITask>;
 }
 
 export interface IProjectRepository {
   listProjects(
     query: IProjectQueryParameters,
-    userId?: string,
+    userId?: string
   ): Promise<IProject[]>;
   getProject(id: string, userId?: string): Promise<IProject>;
 }
