@@ -21,7 +21,6 @@ interface IQueryParameters {
   limit?: number;
   offset?: number;
 }
-
 export interface ITaskQueryParameters extends IQueryParameters {
   projectId?: string;
 }
@@ -31,14 +30,16 @@ export interface IProjectQueryParameters extends IQueryParameters {}
 export interface ITaskRepository {
   listTasks(query: ITaskQueryParameters, userId?: string): Promise<ITask[]>;
   getTask(id: string, userId?: string): Promise<ITask>;
-  createTask(payload: Partial<ITask>, userId?: string): Promise<ITask>;
+  createTask(
+    payload: Pick<ITask, "name"> & Partial<ITask>,
+    userId?: string
+  ): Promise<ITask>;
   updateTask(
     id: string,
-    payload: Pick<ITask, "name">,
+    payload: Partial<ITask>,
     userId?: string
   ): Promise<ITask>;
 }
-
 export interface IProjectRepository {
   listProjects(
     query: IProjectQueryParameters,
@@ -46,3 +47,7 @@ export interface IProjectRepository {
   ): Promise<IProject[]>;
   getProject(id: string, userId?: string): Promise<IProject>;
 }
+export type IUpdateTaskPayload = Partial<
+  Omit<ITask, "id" | "user_id" | "created_at">
+>;
+export type ICreateTaskPayload = Pick<ITask, "name"> & Partial<ITask>;

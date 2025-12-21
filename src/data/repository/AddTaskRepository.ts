@@ -1,7 +1,13 @@
 import EntityNotFoundError from "../../errors/EntityNotFoundError.ts";
 import BaseRepository, { Constructor } from "./BaseRepository.ts";
 import { Prisma } from "@prisma/client";
-import { ITask, ITaskQueryParameters, ITaskRepository } from "./repository.ts";
+import {
+  ICreateTaskPayload,
+  ITask,
+  ITaskQueryParameters,
+  ITaskRepository,
+  IUpdateTaskPayload,
+} from "./repository.ts";
 
 type PrismaTask = Prisma.TaskGetPayload<{}>;
 
@@ -54,29 +60,23 @@ export function AddTaskRepository<TBase extends Constructor<BaseRepository>>(
       return this.mapTask(task);
     }
 
-    async createTask(payload: any, userId?: string) {
+    async createTask(payload: ICreateTaskPayload, userId?: string) {
       const task = await this.client.task.create({
         data: {
           user_id: userId as string,
           ...payload,
-        },
+        } as Prisma.TaskCreateInput,
       });
       return this.mapTask(task);
     }
 
-    async updateTask(
-      id: string,
-      payload: Pick<ITask, "name">,
-      userId?: string
-    ) {
+    async updateTask(id: string, payload: IUpdateTaskPayload, userId?: string) {
       const task = await this.client.task.update({
         where: {
           id,
           user_id: userId,
         },
-        data: {
-          ...payload,
-        },
+        data: { ...payload } as Prisma.TaskUpdateInput,
       });
       return this.mapTask(task);
     }
