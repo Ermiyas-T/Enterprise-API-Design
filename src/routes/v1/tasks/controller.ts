@@ -43,3 +43,19 @@ export async function createTask(req: Request, res: Response) {
   });
   return res.status(201).json({ message: "Task created successfully" });
 }
+export async function updateTask(req: Request, res: Response) {
+  const { id } = req.params;
+  const task = await prisma.task.update({
+    where: {
+      id,
+      user_id: req.auth?.payload.sub as string,
+    },
+    data: {
+      ...req.body,
+    },
+  });
+  return res.status(200).json({
+    message: "Task updated successfully",
+    task,
+  });
+}
