@@ -20,7 +20,7 @@ export const createServer = () => {
   app.use(errorHandler);
   //not found handler
   app.use((req: Request, res: Response) => {
-    res.status(404).json({ message: "Not found" });
+    res.status(404).json({ message: "End Point Not found" });
   });
   return app;
 };

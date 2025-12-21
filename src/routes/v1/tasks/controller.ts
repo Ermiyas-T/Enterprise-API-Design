@@ -1,14 +1,10 @@
-import { prisma } from "../../../prisma-client.ts";
 import type { Request, Response } from "express";
 import EntityNotFoundError from "../../../errors/EntityNotFoundError.ts";
+import { repository } from "../../../data/repository/index.ts";
 
 export async function getTask(req: Request, res: Response) {
   const { id } = req.params;
-  const task = await prisma.task.findUnique({
-    where: {
-      id,
-    },
-  });
+  const task = await repository.getTask(id);
   if (!task) {
     throw new EntityNotFoundError({
       message: "Task not found",
@@ -20,10 +16,8 @@ export async function getTask(req: Request, res: Response) {
 }
 export async function getTasks(req: Request, res: Response) {
   const { id } = req.params;
-  const tasks = await prisma.task.findMany({
-    where: {
-      user_id: id,
-    },
+  const tasks = await repository.listTasks({
+    limit: 10,
   });
   if (!tasks) {
     throw new EntityNotFoundError({
@@ -35,25 +29,19 @@ export async function getTasks(req: Request, res: Response) {
   return res.status(200).json(tasks);
 }
 export async function createTask(req: Request, res: Response) {
-  await prisma.task.create({
-    data: {
-      user_id: req.auth?.payload.sub as string,
-      ...req.body,
-    },
+  await repository.createTask({
+    ...req.body,
+    user_id: req.auth?.payload.sub as string,
   });
   return res.status(201).json({ message: "Task created successfully" });
 }
 export async function updateTask(req: Request, res: Response) {
   const { id } = req.params;
-  const task = await prisma.task.update({
-    where: {
-      id,
-      user_id: req.auth?.payload.sub as string,
-    },
-    data: {
-      ...req.body,
-    },
-  });
+  const task = await repository.updateTask(
+    id,
+    req.body,
+    req.auth?.payload.sub as string
+  );
   return res.status(200).json({
     message: "Task updated successfully",
     task,
